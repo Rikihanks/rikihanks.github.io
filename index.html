@@ -1,213 +1,82 @@
-<!DOCTYPE HTML>
-<!--
-	Hyperspace by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Richard Hernández</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="icon" type="image/png" href="images/favicon.png"/>
-		<link rel="icon" type="image/png" href="images/favicon.png"/>
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<meta name=”description” content="Full-Stack Developer based in Tenerife, Spain"> 
-		<meta name=”keywords” content="Richard Hernández, developer, Java, Angular, HTML, JavaScript"> 
-		<meta name="author" content="Richard Hernández">
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .project-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+        .project-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-[#0f172a] text-slate-200">
 
-		<!-- Sidebar -->
-			<section id="sidebar">
-				<div class="inner">
-					<nav>
-						<ul>
-							<li><a href="#intro">Welcome</a></li>
-							<li><a href="#two">Portfolio</a></li>
-							<li><a href="#one">About</a></li>
-							<li><a href="#three">Contact</a></li>
-						</ul>
-					</nav>
-				</div>
-			</section>
+    <header class="py-24 px-6 text-center border-b border-slate-800 bg-[#0f172a]">
+        <h1 class="text-4xl font-extrabold tracking-tight sm:text-6xl mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+            My Portfolio
+        </h1>
+        <p class="text-lg text-slate-400 max-w-2xl mx-auto font-light">
+            Building fast, reliable, and installable <span class="text-blue-400 font-medium">Progressive Web Apps</span> with a focus on seamless user experience.
+        </p>
+    </header>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+    <main class="max-w-5xl mx-auto py-20 px-6">
+        <div class="grid md:grid-cols-2 gap-10">
+            
+            <div class="project-card bg-slate-800/50 rounded-3xl border border-slate-700 overflow-hidden flex flex-col backdrop-blur-sm">
+                <div class="p-8">
+                    <div class="flex items-center mb-6">
+                        <span class="bg-blue-500/10 text-blue-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-[0.1em] border border-blue-500/20">
+                            Progressive Web App
+                        </span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-3 text-white">Canary Karting</h2>
+                    <p class="text-slate-400 mb-8 leading-relaxed">
+                        A specialized racing application for karting enthusiasts. Built to track lap times and manage race data with offline capabilities.
+                    </p>
+                    <a href="https://canarykarting.github.io/canary-karting-app" target="_blank" class="group mt-auto inline-flex items-center justify-center w-full px-6 py-4 text-sm font-semibold text-white bg-blue-600 rounded-xl hover:bg-blue-500 transition-colors shadow-lg shadow-blue-900/20">
+                        Launch App
+                        <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
 
-				<!-- Intro -->
-					<section id="intro" class="wrapper style1 fullscreen fade-up">
-						<div class="inner">
-							<h1>Richard Hernández</h1>
-							<p>Hey! I'm Richard, an enthusiastic software developer <br> 
-							If you want to know a little bit more about me or my projects you can click the button below</p>
-							<ul class="actions">
-								<li><a href="#two" class="button scrolly">See my Portfolio</a></li>
-							</ul>
-						</div>
-					</section>
+            <div class="project-card bg-slate-800/50 rounded-3xl border border-slate-700 overflow-hidden flex flex-col backdrop-blur-sm">
+                <div class="p-8">
+                    <div class="flex items-center mb-6">
+                        <span class="bg-emerald-500/10 text-emerald-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-[0.1em] border border-emerald-500/20">
+                            Progressive Web App
+                        </span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-3 text-white">Voley PWA</h2>
+                    <p class="text-slate-400 mb-8 leading-relaxed">
+                        A volleyball management tool designed for mobile efficiency. Track scores and manage team stats effortlessly on the go.
+                    </p>
+                    <a href="https://rikihanks.github.io/voley-pwa" target="_blank" class="group mt-auto inline-flex items-center justify-center w-full px-6 py-4 text-sm font-semibold text-white bg-emerald-600 rounded-xl hover:bg-emerald-500 transition-colors shadow-lg shadow-emerald-900/20">
+                        Launch App
+                        <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
 
+        </div>
+    </main>
 
-				<!-- Two -->
-					<section id="two" class="wrapper style3 fade-up">
-						<div class="inner">
-							<h2>Portfolio</h2>
-							<p>Here I will share my work, all projects are available to download</p>
-							<div class="features">
-								<section>
-									<div>
-										<img src="images/zeus.JPG" class="portfolioImage" alt="riotapilogo">
-									</div>
-									<div class="content">
-										<span class="icon solid major fa-code"></span>
-										<h3> ZEUS CODE GENERATOR </h3>
-											<p>Zeus is born to fix the repetitive boilerplate code that we are used to see in DAO based applications.
-												It uses a simple interface that will be fed with the entities data of your project and generate the services, interfaces
-												and DTOs based on the entities that you have provided. You can then download and import the code to your favourite IDE saving 
-												lots of time.
-											</p>
-											STATUS: <span class="status active">ACTIVE DEVELOPMENT [ <i class="fas fa-check"></i> ]</span>
-											<ul class="actions">
-												<li><a href="https://zeus-code-generator-front.herokuapp.com/" class="fa-lg button in icon brands" style="background-color: #1fe6e37a;" target="_blank">Zeus Heroku WebApp</a></li>
-												<li><a href="https://github.com/Rikihanks/Zeus-Code-Generator-Front-" class="fa-lg button in icon brands fa-github" target="_blank">Zeus Front Github</a></li>
-												<li><a href="https://github.com/Rikihanks/Zeus-Code-Generator-Back-" class="fa-lg button in icon brands fa-github" target="_blank">Zeus Back Github</a></li>
-											</ul>
-									</div>
-								</section>
-								<section>
-									<div>
-										<img src="images/playit.JPG" class="portfolioImage" alt="riotapilogo">
-									</div>
-									<span class="icon solid major fa-code"></span>
-									
-									<h3>PlayIt Launcher</h3>
-									<p>Angular + Electron based application aimed to be an universal game launcher. Right now, only steam games are available to import and play propperly.
-										Adding other non-steam games is possible, eventhough they may not work.
-									</p>
-									STATUS: <span class="status finished">DEVELOPMENT FINISHED [ <i class="fas fa-check"></i> ]</span>
-									<ul class="actions">
-										<li><a href="https://github.com/Rikihanks/Play-It-Launcher" class="fa-lg button in icon brands fa-github" target="_blank">Play it Launcher Github</a></li>
-									</ul>
-								</section>
-								<section>
-									<div>
-										<img src="images/spring-boot.png" class="portfolioImage" alt="riotapilogo">
-									</div>
-									<span class="icon solid major fa-code"></span>
-									
-									<h3>TINY ECOMMERCE BACKEND MODULE</h3>
-									<p>Spring boot jpa project for a POC of a tiny e-commerce module. Uses spring security for authentication. Full details in will be explained in 
-										repo's readme.
-									</p>
-									STATUS: <span class="status finished">DEVELOPMENT FINISHED [ <i class="fas fa-check"></i> ]</span>
-									<ul class="actions">
-										<li><a href="https://github.com/Rikihanks/Tiny-E-commerce-Back" class="fa-lg button in icon brands fa-github" target="_blank">ECOMMERCE-BACK Github</a></li>
-									</ul>
-								</section>
-								<section>
-									<div>
-										<img src="images/heimerheader.png" class="portfolioImage" alt="riotapilogo">
-									</div>
-									<div class="content">
-										<span class="icon solid major fa-code"></span>
-										<h3> RIOT API </h3>
-											<p>Maven based Java library to facilitate the use of the Riot Games REST Api. This library offers all the listed methods in the 
-												developer documentation about the riot API in a friendly way. You can check the full README in its github repository.
-											</p>
-											STATUS: <span class="status active">ACTIVE DEVELOPMENT [ <i class="fas fa-check"></i> ]</span>
-											<ul class="actions">
-												<li><a href="https://github.com/Rikihanks/RiotApi" class="fa-lg button in icon brands fa-github" target="_blank">RiotAPI Github</a></li>
-											</ul>
-									</div>
-								</section>
-								<!--<section>
-									<div>
-										<img src="images/tinyecommerce.PNG" class="portfolioImage" alt="riotapilogo">
-									</div>
-									<span class="icon solid major fa-code"></span>
-									<h3>TINY ECOMMERCE FRONTEND MODULE</h3>
-									<p>Angular 8 project built to be the front-end application for the TINY ECOMMERCE BACKEND project. Uses bootstrap and less for the styles. Full description
-										is available in the repo's readme as well as a guide on how to use it.
-									</p>
-									STATUS: <span class="status finished">DEVELOPMENT FINISHED [ <i class="fas fa-check"></i> ]</span>
-									<ul class="actions">
-										<li><a href="https://github.com/Rikihanks/Tiny-E-commerce-Front" class="fa-lg button in icon brands fa-github" target="_blank">ECOMMERCE-FRONT Github</a></li>
-									</ul>
-								</section>
-								 <section>
-									<span class="icon solid major fa-desktop"></span>
-									<h3>WORK IN PROGRESS</h3>
-									<p>Phasellus convallis elit id ullam corper amet et pulvinar. Duis aliquam turpis mauris, sed ultricies erat dapibus.</p>
-								</section>-->
-							</div>
-						</div>
-					</section>
+    <footer class="py-16 px-6 border-t border-slate-800 text-center">
+        <p class="text-slate-500 text-sm italic">Built with performance in mind</p>
+        <div class="mt-6 flex justify-center gap-6">
+            <a href="https://github.com/rikihanks" class="text-slate-400 hover:text-white transition-colors">
+                <span class="sr-only">GitHub</span>
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+        </div>
+    </footer>
 
-					
-				<!-- One -->
-				<section id="one" class="wrapper style2 spotlights">
-					<section>
-						<div class="content">
-							<div class="inner">
-								<h2>About</h2>
-								<p>I'm a 24 years old software developer currently living in Tenerife, Spain. 
-									I started this journey way back when I was 15 years old trying to code a simple sum program in phyton or breaking the 
-									home computers out of curiosity to know how it all worked.
-									As I grew up I realised that this is what I wanted to do for a living because I really enjoy the feeling 
-									of knowing that something that I made myself, that I put my time and effort into may be out there being useful to someone.
-									<br>	<br>
-									You can have a look at my EuroPass curriculum using the button below.
-								</p>
-								<ul class="actions">
-									<li><a href="https://drive.google.com/file/d/1L7Y_v8_tkptD2SJGg9JI6G9TaxLjUEaE/view?usp=sharing" class="button" target="_blank">Get my curriculum</a></li>
-								</ul>
-							</div>
-						</div>
-					</section>
-				</section>
-
-				<!-- Three -->
-					<section id="three" class="wrapper style1 fade-up">
-						<div class="inner">
-							<h2>Contact</h2>
-							<p>If you are interested in contacting with me, the best way to do it is by using one of the buttons below
-								and I'll get in touch with you as soon as posible.</p>
-							<div class="split style1">
-								<section>
-									<ul class="contact">
-										<li>
-											<ul class="icons">
-												<li><a href="https://github.com/Rikihanks" class="icon brands fa-github fa-lg" target="_blank"><span class="label">GitHub</span></a></li>
-												<li><a href="mailto:richard.hernandez.afonso@gmail.com" class="icon solid fa-envelope fa-lg" target="_blank"><span class="label">GitHub</span></a></li>
-												<li><a href="https://www.linkedin.com/in/richard-jes%C3%BAs-hern%C3%A1ndez-afonso-20286b164/" class="icon brands fa-linkedin-in fa-lg" target="_blank"><span class="label">LinkedIn</span></a></li>
-											</ul>
-										</li>
-									</ul>
-								</section>
-							</div>
-						</div>
-					</section>
-
-			</div>
-
-		<!-- Footer -->
-			<footer id="footer" class="wrapper style1-alt">
-				<div class="inner">
-					<ul class="menu">
-						<li>&copy; 2020, Richard Jesús Hernández Afonso.</li>
-					</ul>
-				</div>
-			</footer>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+</body>
 </html>
