@@ -1,82 +1,468 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Developer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-        .project-card:hover { 
-            transform: translateY(-8px); 
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
-        }
-        .project-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio de Richard Hernández, desarrollador full stack.">
+<meta name="theme-color" content="#0c0c0d">
+<title>Richard Hernández · Desarrollador full stack</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0d'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='24' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ERH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0c0c0d;
+  --surface: #131316;
+  --border: #222227;
+  --border-hover: #3a3a42;
+  --text: #ececef;
+  --muted: #8e8e98;
+  --accent: #8ab4f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0;
+}
+
+.monogram {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 8px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+#lang-toggle {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  line-height: 1.2;
+}
+
+#lang-toggle:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.hero {
+  padding: 72px 0 56px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 12px 0 20px;
+}
+
+.intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 560px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+.pill-link:hover {
+  border-color: var(--border-hover);
+}
+
+.pill-link svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.projects {
+  padding-bottom: 72px;
+}
+
+.section-title {
+  margin: 0 0 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  transition: border-color 0.2s;
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+}
+
+.card.is-soon {
+  border-style: dashed;
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.card-head h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  line-height: 1.6;
+}
+
+.badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--accent);
+  border: 1px solid rgba(138, 180, 248, 0.35);
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+.desc {
+  margin: 10px 0 16px;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  line-height: 1.5;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.card-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.card-links a:hover {
+  color: var(--accent);
+}
+
+.card-links .arrow {
+  margin-left: 4px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0 40px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .hero {
+    padding: 40px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
-<body class="bg-[#0f172a] text-slate-200">
+<body>
 
-    <header class="py-24 px-6 text-center border-b border-slate-800 bg-[#0f172a]">
-        <h1 class="text-4xl font-extrabold tracking-tight sm:text-6xl mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
-            My Portfolio
-        </h1>
-        <p class="text-lg text-slate-400 max-w-2xl mx-auto font-light">
-            Building fast, reliable, and installable <span class="text-blue-400 font-medium">Progressive Web Apps</span> with a focus on seamless user experience.
-        </p>
-    </header>
+<header class="container">
+  <div class="topbar">
+    <span class="monogram">RH</span>
+    <button id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+  </div>
 
-    <main class="max-w-5xl mx-auto py-20 px-6">
-        <div class="grid md:grid-cols-2 gap-10">
-            
-            <div class="project-card bg-slate-800/50 rounded-3xl border border-slate-700 overflow-hidden flex flex-col backdrop-blur-sm">
-                <div class="p-8">
-                    <div class="flex items-center mb-6">
-                        <span class="bg-blue-500/10 text-blue-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-[0.1em] border border-blue-500/20">
-                            Progressive Web App
-                        </span>
-                    </div>
-                    <h2 class="text-2xl font-bold mb-3 text-white">Canary Karting</h2>
-                    <p class="text-slate-400 mb-8 leading-relaxed">
-                        A specialized racing application for karting enthusiasts. Built to track lap times and manage race data with offline capabilities.
-                    </p>
-                    <a href="https://canarykarting.github.io/canary-karting-app" target="_blank" class="group mt-auto inline-flex items-center justify-center w-full px-6 py-4 text-sm font-semibold text-white bg-blue-600 rounded-xl hover:bg-blue-500 transition-colors shadow-lg shadow-blue-900/20">
-                        Launch App
-                        <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                    </a>
-                </div>
-            </div>
+  <div class="hero">
+    <p class="eyebrow" data-i18n="role">Desarrollador full stack</p>
+    <h1>Richard Hernández</h1>
+    <p class="intro" data-i18n="intro">Construyo aplicaciones web rápidas e instalables, de la base de datos a la interfaz, pensadas para que la gente las use de verdad.</p>
+    <div class="links">
+      <a class="pill-link" href="https://github.com/rikihanks" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        GitHub
+      </a>
+      <a class="pill-link" href="https://www.linkedin.com/in/richard-jes%C3%BAs-hern%C3%A1ndez-afonso-20286b164/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</header>
 
-            <div class="project-card bg-slate-800/50 rounded-3xl border border-slate-700 overflow-hidden flex flex-col backdrop-blur-sm">
-                <div class="p-8">
-                    <div class="flex items-center mb-6">
-                        <span class="bg-emerald-500/10 text-emerald-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-[0.1em] border border-emerald-500/20">
-                            Progressive Web App
-                        </span>
-                    </div>
-                    <h2 class="text-2xl font-bold mb-3 text-white">Voley PWA</h2>
-                    <p class="text-slate-400 mb-8 leading-relaxed">
-                        A volleyball management tool designed for mobile efficiency. Track scores and manage team stats effortlessly on the go.
-                    </p>
-                    <a href="https://rikihanks.github.io/voley-pwa" target="_blank" class="group mt-auto inline-flex items-center justify-center w-full px-6 py-4 text-sm font-semibold text-white bg-emerald-600 rounded-xl hover:bg-emerald-500 transition-colors shadow-lg shadow-emerald-900/20">
-                        Launch App
-                        <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                    </a>
-                </div>
-            </div>
+<main class="container">
+  <section class="projects" aria-labelledby="projects-title">
+    <h2 class="section-title" id="projects-title" data-i18n="projects">Proyectos</h2>
+    <div class="cards">
 
+      <article class="card">
+        <div class="card-head">
+          <h3>Canary Karting</h3>
+          <span class="year">2025</span>
         </div>
-    </main>
-
-    <footer class="py-16 px-6 border-t border-slate-800 text-center">
-        <p class="text-slate-500 text-sm italic">Built with performance in mind</p>
-        <div class="mt-6 flex justify-center gap-6">
-            <a href="https://github.com/rikihanks" class="text-slate-400 hover:text-white transition-colors">
-                <span class="sr-only">GitHub</span>
-                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            </a>
+        <p class="desc" data-i18n="ck">La app de la liga Canary Karting: clasificación, calendario, resultados, votación del piloto del día y sorteos en directo. PWA instalable con notificaciones push y un backend propio.</p>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">Firebase</span>
+          <span class="tag">PWA</span>
         </div>
-    </footer>
+        <div class="card-links">
+          <a href="https://canarykarting.github.io/canary-karting-app/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="viewApp">Ver app</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://github.com/Rikihanks/canary-karting" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="code">Código</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3>VoleyBoard</h3>
+          <span class="year">2026</span>
+        </div>
+        <p class="desc" data-i18n="vb">Pizarra táctica de voleibol para dibujar, animar y guardar jugadas. Funciona sin conexión y sin cuenta, con rotaciones 5-1, 4-2 y 6-2 y exportación a PDF.</p>
+        <div class="tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Vite</span>
+          <span class="tag">IndexedDB</span>
+          <span class="tag">PWA</span>
+        </div>
+        <div class="card-links">
+          <a href="https://rikihanks.github.io/Voleyboard/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="viewApp">Ver app</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://github.com/Rikihanks/Voleyboard" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="code">Código</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card is-soon">
+        <div class="card-head">
+          <h3>Inlap Karting</h3>
+          <span class="badge" data-i18n="soon">Próximamente</span>
+        </div>
+        <p class="desc" data-i18n="inlap">Un nuevo proyecto para el mundo del karting. Muy pronto.</p>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span>© 2026 Richard Hernández</span>
+      <span data-i18n="footer">Hecho a mano, sin plantillas.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const i18n = {
+  es: {
+    role: 'Desarrollador full stack',
+    intro: 'Construyo aplicaciones web rápidas e instalables, de la base de datos a la interfaz, pensadas para que la gente las use de verdad.',
+    projects: 'Proyectos',
+    ck: 'La app de la liga Canary Karting: clasificación, calendario, resultados, votación del piloto del día y sorteos en directo. PWA instalable con notificaciones push y un backend propio.',
+    vb: 'Pizarra táctica de voleibol para dibujar, animar y guardar jugadas. Funciona sin conexión y sin cuenta, con rotaciones 5-1, 4-2 y 6-2 y exportación a PDF.',
+    inlap: 'Un nuevo proyecto para el mundo del karting. Muy pronto.',
+    viewApp: 'Ver app',
+    code: 'Código',
+    soon: 'Próximamente',
+    footer: 'Hecho a mano, sin plantillas.',
+    title: 'Richard Hernández · Desarrollador full stack',
+    description: 'Portfolio de Richard Hernández, desarrollador full stack.'
+  },
+  en: {
+    role: 'Full stack developer',
+    intro: 'I build fast, installable web apps, from the database to the interface, made for people to actually use.',
+    projects: 'Projects',
+    ck: 'The Canary Karting league app: standings, calendar, results, driver-of-the-day voting and live draws. An installable PWA with push notifications and its own backend.',
+    vb: 'A volleyball tactics board to draw, animate and save plays. Works offline and without an account, with 5-1, 4-2 and 6-2 rotations and PDF export.',
+    inlap: 'A new project for the karting world. Coming soon.',
+    viewApp: 'View app',
+    code: 'Code',
+    soon: 'Coming soon',
+    footer: 'Handmade, no templates.',
+    title: 'Richard Hernández · Full stack developer',
+    description: 'Portfolio of Richard Hernández, full stack developer.'
+  }
+};
+
+const langToggle = document.getElementById('lang-toggle');
+const metaDescription = document.querySelector('meta[name="description"]');
+
+function setLang(lang) {
+  const dict = i18n[lang] || i18n.es;
+
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+
+  document.documentElement.lang = lang;
+  document.title = dict.title;
+  if (metaDescription) metaDescription.setAttribute('content', dict.description);
+
+  const next = lang === 'es' ? 'en' : 'es';
+  langToggle.textContent = next.toUpperCase();
+  langToggle.setAttribute('aria-label', next === 'en' ? 'Switch to English' : 'Cambiar a español');
+
+  try {
+    localStorage.setItem('lang', lang);
+  } catch (e) {
+    /* localStorage unavailable */
+  }
+}
+
+langToggle.addEventListener('click', function () {
+  setLang(document.documentElement.lang === 'en' ? 'es' : 'en');
+});
+
+(function initLang() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem('lang');
+  } catch (e) {
+    saved = null;
+  }
+  setLang(saved === 'en' ? 'en' : 'es');
+})();
+</script>
 
 </body>
 </html>
